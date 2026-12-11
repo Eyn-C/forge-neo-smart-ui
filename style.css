@@ -1,0 +1,187 @@
+/* Shrink the buttons injected by civitai-browser-neo */
+
+.extra-network-cards .card .button-row,
+.extra-network-cards .card .button-row a,
+.extra-network-cards .card .button-row button {
+    transform: scale(0.7);
+    transform-origin: top right;
+    margin: 0 !important;
+    padding: 2px !important;
+}
+
+/* If still cramped, tighten the gap further */
+
+.extra-network-cards .card .button-row {
+    gap: 2px !important;
+    right: 2px !important;
+    top: 2px !important;
+}
+
+/* Top bar "UI preset" dropdown: shrink width by about one third */
+#forge_ui_preset {
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+    flex: 0 0 140px !important;
+}
+
+#forge_ui_preset input,
+#forge_ui_preset div.wrap,
+#forge_ui_preset .wrap-inner {
+    width: 140px !important;
+    min-width: 140px !important;
+}
+
+#forge_ui_preset input {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Hide the top bar "low-bit diffusion" control (precision/quantization selector); rarely used day to day */
+#forge_ui_dtype,
+#forge_ui_dtype label,
+label[for="forge_ui_dtype"] {
+    display: none !important;
+}
+
+/* Slightly lighten accordion panels */
+.gradio-accordion {
+    background: rgba(110, 200, 255, 0.05) !important; 
+}
+
+/* Hide the "save with compression" button */
+
+button#save_zip_txt2img,
+button#save_zip_img2img {
+    display: none !important;
+}
+
+/* ------------------------------------------ */
+
+
+/* ===== Layout below the Generate button: grid rearrangement ===== */
+/* Actions column becomes a grid: row1 = generate box, row2 = tools row + edit button, row3 = styles dropdown */
+#txt2img_actions_column,
+#img2img_actions_column {
+    display: grid !important;
+    grid-template-columns: 100% !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 0.5em !important;
+    /* Size rows by content and pack them to the top: extra height from a taller prompt box stays at the bottom of the column instead of being spread across the three rows */
+    align-content: start !important;
+}
+#txt2img_generate_box,
+#img2img_generate_box {
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+}
+
+/* Tools row: 100px shorter, leaving room for the edit button on the far right; keep relative positioning for the green dot */
+#txt2img_tools,
+#img2img_tools {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+    width: calc(100% - 50px) !important;
+    max-width: calc(100% - 50px) !important;
+    position: relative !important;
+    align-self: center !important;
+}
+
+/* Unwrap the styles row: it no longer takes space, its children go straight into the grid */
+#txt2img_styles_row,
+#img2img_styles_row {
+    display: contents !important;
+}
+
+/* Edit button: place it at the far right of the same grid cell as the tools row, vertically centered => aligned with the three buttons and the green dot */
+#txt2img_styles_edit_button,
+#img2img_styles_edit_button {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    position: static !important;
+    margin: 0 !important;
+}
+
+/* Dropdown: its own row, stretched to full width = same width as the Generate button */
+#txt2img_styles,
+#img2img_styles {
+    grid-row: 3 !important;
+    grid-column: 1 !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+#txt2img_styles .wrap,
+#img2img_styles .wrap,
+#txt2img_styles .wrap-inner,
+#img2img_styles .wrap-inner,
+#txt2img_styles input,
+#img2img_styles input {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Hide the small X on each style token (takes no space); clicking the token itself deselects it.
+   :not(.remove-all) keeps the large clear-all button in the bottom-right corner */
+#txt2img_styles .token-remove:not(.remove-all),
+#img2img_styles .token-remove:not(.remove-all) {
+    display: none !important;
+}
+
+/* ===== Drag to reorder style tokens ===== */
+#txt2img_styles .token,
+#img2img_styles .token {
+    cursor: grab;
+}
+#txt2img_styles .token.styles-dragging,
+#img2img_styles .token.styles-dragging {
+    opacity: 0.4;
+    cursor: grabbing;
+}
+/* Drop indicator: a vertical line on the left/right edge of the target token */
+#txt2img_styles .token.styles-drop-before,
+#img2img_styles .token.styles-drop-before {
+    box-shadow: -3px 0 0 0 var(--color-accent, #4b8bf5) !important;
+}
+#txt2img_styles .token.styles-drop-after,
+#img2img_styles .token.styles-drop-after {
+    box-shadow: 3px 0 0 0 var(--color-accent, #4b8bf5) !important;
+}
+
+/* ===== "P/N Prompt" token: inherits native token sizing, only letter, color and width are overridden =====
+   Height comes from the native .token rules: line height + vertical padding + vertical border;
+   width is computed with the same formula, so width always equals height (a square) and scales with the theme's font size and spacing. */
+#txt2img_styles .token.prompt-token,
+#img2img_styles .token.prompt-token {
+    /* Color: background inherits the theme's selected-checkbox color (falls back to the accent color); no hardcoded value */
+    background: var(--checkbox-background-color-selected, var(--color-accent, #4b8bf5)) !important;
+    color: #fff !important;
+    /* Width: same formula as the native height = line height + vertical padding (spacing-md) + vertical border */
+    --prompt-token-side: calc(
+        var(--line-md, 1.5) * 1em
+        + 2 * var(--spacing-md, 6px)
+        + 2 * var(--checkbox-label-border-width, 1px)
+    );
+    width: var(--prompt-token-side) !important;
+    min-width: var(--prompt-token-side) !important;
+    max-width: var(--prompt-token-side) !important;
+    flex: 0 0 var(--prompt-token-side) !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+}
+/* Hide the native name text (the name stays in the DOM so drag-sorting can read it); the letter P is used as the label instead */
+#txt2img_styles .token.prompt-token > span,
+#img2img_styles .token.prompt-token > span {
+    display: none !important;
+}
+/* Letter P: font size stays inherited, so the line box is not enlarged and the token stays aligned with the others */
+#txt2img_styles .token.prompt-token::before,
+#img2img_styles .token.prompt-token::before {
+    content: "P";
+    font-weight: 700;
+}

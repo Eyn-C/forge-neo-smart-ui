@@ -17,27 +17,6 @@
     top: 2px !important;
 }
 
-/* Top bar "UI preset" dropdown: shrink width by about one third */
-#forge_ui_preset {
-    width: 140px !important;
-    min-width: 140px !important;
-    max-width: 140px !important;
-    flex: 0 0 140px !important;
-}
-
-#forge_ui_preset input,
-#forge_ui_preset div.wrap,
-#forge_ui_preset .wrap-inner {
-    width: 140px !important;
-    min-width: 140px !important;
-}
-
-#forge_ui_preset input {
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
 /* Hide the top bar "low-bit diffusion" control (precision/quantization selector); rarely used day to day */
 #forge_ui_dtype,
 #forge_ui_dtype label,

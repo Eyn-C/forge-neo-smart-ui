@@ -3,10 +3,10 @@
 .extra-network-cards .card .button-row,
 .extra-network-cards .card .button-row a,
 .extra-network-cards .card .button-row button {
-    transform: scale(0.7);
+    transform: scale(0.6);
     transform-origin: top right;
     margin: 0 !important;
-    padding: 2px !important;
+    padding: 1px !important;
 }
 
 /* If still cramped, tighten the gap further */

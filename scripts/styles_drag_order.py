@@ -9,7 +9,7 @@ import json
 
 import gradio as gr
 
-from modules import scripts, shared, script_callbacks
+from modules import script_callbacks, scripts, shared
 
 _dropdowns = {}
 
@@ -34,7 +34,19 @@ def _reorder(payload, tabname):
     if not isinstance(order, list):
         return gr.update()
     known = shared.prompt_styles.styles
-    value = [n for n in order if isinstance(n, str) and n in known]
+    # JS reads token text with .trim(), but style names are stored verbatim from the CSV,
+    # so a name like "0.Medical " (trailing space) fails a plain membership test and
+    # vanishes on the next reorder. Match the exact key first, then fall back to the
+    # trimmed key so the real (untrimmed) name is written back.
+    by_trimmed = {name.strip(): name for name in known}
+    value = []
+    for n in order:
+        if not isinstance(n, str):
+            continue
+        if n in known:
+            value.append(n)
+        elif n.strip() in by_trimmed:
+            value.append(by_trimmed[n.strip()])
     # An explicitly empty list means a clear (e.g. the virtual token is removed after the prompt is emptied)
     return gr.update(value=value)
 

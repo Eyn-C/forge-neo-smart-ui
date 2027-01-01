@@ -166,22 +166,48 @@ button#save_zip_img2img {
 }
 
 /* ===== Extra-networks controls: compact the search / sort row =====
-   The stock row puts the search box, the "排序:" label and seven icon buttons beside the tab
+   The stock row puts the search box, a "排序:" label and seven icon buttons beside the tab
    buttons. The two empty separators hold a single space (so :empty does not match) yet keep
    their left/right margins, which leaves two large gaps after the date sort buttons. Narrow
-   the search box and hide those separators so all seven buttons share one even gap and the row
-   stays on a single line at narrow widths. */
+   the search box, hide the label and those separators so all seven buttons share one even
+   gap and the row stays on a single line at narrow widths. */
 #txt2img_extra_tabs .extra-network-control--search,
 #img2img_extra_tabs .extra-network-control--search {
     width: 150px !important;
+	height: 40px !important;
 }
-/* The first <small> is the "排序:" label; hide only the separators that follow it. */
-#txt2img_extra_tabs .extra-network-control small ~ small,
-#img2img_extra_tabs .extra-network-control small ~ small {
+/* Hide the "排序:" label together with the two empty separator <small> elements. */
+#txt2img_extra_tabs .extra-network-control small,
+#img2img_extra_tabs .extra-network-control small {
     display: none !important;
 }
 #txt2img_extra_tabs .extra-network-control,
 #img2img_extra_tabs .extra-network-control {
     gap: 0.25rem !important;
     align-items: center !important;
+}
+/* Shrink the search text and its magnifier to 0.8rem. */
+#txt2img_extra_tabs .extra-network-control--search-text,
+#img2img_extra_tabs .extra-network-control--search-text {
+    font-size: 0.8rem !important;
+}
+#txt2img_extra_tabs .extra-network-control--search::before,
+#img2img_extra_tabs .extra-network-control--search::before {
+    font-size: 0.8rem !important;
+}
+/* Scale the seven icon buttons (sort, sort-dir, tree-view, refresh) down about 20%. */
+#txt2img_extra_tabs .extra-network-control--sort,
+#img2img_extra_tabs .extra-network-control--sort,
+#txt2img_extra_tabs .extra-network-control--sort-dir,
+#img2img_extra_tabs .extra-network-control--sort-dir,
+#txt2img_extra_tabs .extra-network-control--tree-view,
+#img2img_extra_tabs .extra-network-control--tree-view,
+#txt2img_extra_tabs .extra-network-control--refresh,
+#img2img_extra_tabs .extra-network-control--refresh {
+    padding: 0.2rem !important;
+}
+#txt2img_extra_tabs .extra-network-control--icon,
+#img2img_extra_tabs .extra-network-control--icon {
+    width: 1.2rem !important;
+    height: 1.2rem !important;
 }

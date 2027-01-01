@@ -174,7 +174,7 @@ button#save_zip_img2img {
 #txt2img_extra_tabs .extra-network-control--search,
 #img2img_extra_tabs .extra-network-control--search {
     width: 150px !important;
-	height: 40px !important;
+    height: 40px !important;
 }
 /* Hide the "排序:" label together with the two empty separator <small> elements. */
 #txt2img_extra_tabs .extra-network-control small,
